@@ -1,0 +1,15 @@
+{
+ "n_rows": 129,
+ "columns": [
+  "subject",
+  "session",
+  "BP_Sys",
+  "BP_Dia",
+  "PP"
+ ],
+ "sbp_col": "BP_Sys",
+ "within_sd_sbp_median": 3.983298465677242,
+ "n_subjects": 21,
+ "labels_per_session": 1.0,
+ "within_sd_dbp_median": 3.920034013457877
+}

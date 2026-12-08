@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the Auricle and WF-PPG datasets."
+title: "Earlobe PPG Physiology and Contact-Pressure Response: Two Pre-registered Studies"
+authors:
+  - alias: tarubee19
+version: "1.0.0"
+date-released: "2026-12-08"
+license: MIT
+repository-code: "https://github.com/tarubee19/earlobe-ppg-physiology-pressure"

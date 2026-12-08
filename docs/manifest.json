@@ -1,0 +1,90 @@
+{
+ "created": "2026-12-08",
+ "scope": "Locked: Auricle (Study 1), PTT-PPG (Study 2), WF-PPG (Study 3). No other dataset is analysed.",
+ "datasets": {
+  "auricle": {
+   "source": "https://physionet.org/content/auricle/1.0.1/",
+   "version": "1.0.1",
+   "license": "ODC-By 1.0",
+   "access": "open; previously downloaded in full (107 WFDB records, 16.25 GB, sha256-verified) in earcuff_project Phase 0",
+   "participants": {
+    "total": 70,
+    "non_clinical": 42,
+    "heart_failure": 28
+   },
+   "fs_hz": 1000,
+   "channels_used": [
+    "PPG_Ear",
+    "PPG_Finger",
+    "ECG",
+    "Systolic_BP",
+    "Diastolic_BP",
+    "Mean_BP",
+    "CNAP_Annotations",
+    "Activity_Annotations"
+   ],
+   "sites": {
+    "PPG_Ear": "Nonin transmissive clip, left earlobe",
+    "PPG_Finger": "Nonin transmissive, left index finger",
+    "CNAP": "right hand, index+middle finger cuffs"
+   },
+   "activity_codes": {
+    "0": "rest",
+    "1": "breath_hold (30 s)",
+    "2": "valsalva (30 s)",
+    "3": "exercise (60-120 s)",
+    "4": "cold_pressor (180 s; non-clinical only)",
+    "9": "not_applicable"
+   },
+   "cold_pressor_episodes": {
+    "episodes": 70,
+    "participants": 41,
+    "preceded_by_rest": 49,
+    "preceded_by_not_applicable": 21
+   },
+   "known_issues": [
+    "participants 5 and 23: no pulsatile ear PPG",
+    "ear PPG output AC-coupled (window DC median -0.057, sign-unstable) -> perfusion index not computable for ear; finger to be audited",
+    "CNAP: finger-cuff estimate, recalibration gaps, uncharacterised delay",
+    "'NIBP' channel is a continuous pressure-like signal, not discrete arm-cuff readings -> not used",
+    "arm-cuff readings mentioned in documentation: device/arm/frequency undocumented"
+   ],
+   "prior_use": "earcuff_project Exp 2: ear-only morphology -> dSBP/dDBP prediction (not supported); ear features in 30-s windows incl. cold pressor. Finger PPG never analysed."
+  },
+  "ptt_ppg": {
+   "source": "https://physionet.org/content/pulse-transit-time-ppg/1.1.0/",
+   "version": "1.1.0",
+   "license": "ODbL 1.0",
+   "access": "open; re-download in Colab (WFDB only, ~1.5 GB)",
+   "participants": 22,
+   "records": 66,
+   "activities": [
+    "sit",
+    "walk",
+    "run"
+   ],
+   "fs_hz": 500,
+   "record_duration_s": "about 485",
+   "channels": "ecg (mV), pleth_1..pleth_6 (NU), lc_1, lc_2 (NU, sensor attachment load), temp_1..3 (C), a_x/a_y/a_z (g), g_x/g_y/g_z (deg/s)",
+   "site_pairing": "lc_1 <-> pleth_3 (distal, green); lc_2 <-> pleth_6 (proximal, green) [prior decision D13, pressure-aware-ppg]",
+   "bp": "cuff SBP/DBP at start and end of each record (header comments) -> no beat-level BP",
+   "prior_use": "pressure-aware study: static load-level vs morphology replication (sitting primary); reliability study Phase 6: directional replication. Dynamic load fluctuation vs beat distortion never analysed."
+  },
+  "wf_ppg": {
+   "source": "https://physionet.org/content/wf-ppg/ (Ho et al., Sci Data 2025, doi:10.1038/s41597-025-04453-7)",
+   "license": "ODC-By",
+   "access": "derived beat table reused: pressure_response_reliability_ppg/data/derived/wf_beats_mw.csv.gz (40,891 beats, 27 participants, 165 sessions)",
+   "sensors": "wrist PPG in clamp (load cell at jaw, uncalibrated units) + unpressed fingertip PPG, MAXM86161 G/IR/R, files at 100 Hz; ECG; Omron cuff once per session (before the pressure change)",
+   "known_issues": [
+    "pressure uncalibrated; not monotonic across sessions; 6 sessions without real pressure",
+    "BP labels duplicated for participants 18,20,21,22,23,27",
+    "session order vs session pressure: within-participant Spearman median 0.14 (range -0.94 to 1.0)"
+   ],
+   "prior_use": "reliability study A1/A2/B1/B2 (associations, curves, nonlinearity, repeatability, reliability model, BP gate closed: within-person SD 4.77 mmHg); earcuff Exp 1 (within- vs between-session decomposition, order/time adjustment, finger negative control, high-pressure concentration not supported)."
+  }
+ },
+ "environment": {
+  "local": "Python 3, numpy/scipy/pandas/statsmodels/sklearn; no direct PhysioNet access from sandbox",
+  "colab": "raw-signal extraction (Auricle, PTT-PPG) via Drive runner as in previous projects"
+ }
+}

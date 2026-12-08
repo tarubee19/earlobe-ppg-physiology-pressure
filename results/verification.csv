@@ -1,0 +1,12 @@
+check,ok,detail,informational
+S1 n participants,True,39 vs 39,False
+S1 mean D,True,0.829377,False
+S1 Wilcoxon p,True,3.638e-12,False
+S1 excluded participants absent,True,,False
+S1 baseline precedes stimulus,True,,False
+S1 baseline length >= 30 s,True,,False
+S2 DL mu within 0.03 of REML mu,True,DL -0.2739 vs REML -0.2860,False
+S2 DL tau close to sqrt(tau_p^2+tau_s^2),False,0.2654,True
+"S2 27 participants, 139 sessions",True,,False
+S2 all SE positive,True,,False
+"S2 BP gate fails (labels/session = 1, SD < 8)",True,,False
