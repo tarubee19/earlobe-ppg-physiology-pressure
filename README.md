@@ -108,7 +108,7 @@ Raw waveforms are not redistributed. Experiments 1 and 3 can be re-extracted fro
 
 ## Data, licences and citation
 
-- **Auricle v1.0.1** (PhysioNet, ODC-By 1.0): Experiments 1 and 3.
-- **WF-PPG** (Ho et al., *Scientific Data* 12, 2025; ODC-By): Experiment 2.
+- **Auricle v1.0.1**: Christofferson et al., PhysioNet 2026, [doi:10.13026/pmet-th75](https://doi.org/10.13026/pmet-th75), ODC-By 1.0. Used in Experiments 1 and 3.
+- **WF-PPG**: Ho et al., *Scientific Data* 12, 2025, [doi:10.1038/s41597-025-04453-7](https://doi.org/10.1038/s41597-025-04453-7), ODC-By. Used in Experiment 2.
 - Only derived feature tables are included. The code is MIT-licensed.
 - Please cite this repository via [`CITATION.cff`](CITATION.cff), and cite the datasets.

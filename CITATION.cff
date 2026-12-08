@@ -7,3 +7,61 @@ version: "2.0.0"
 date-released: "2026-12-08"
 license: MIT
 repository-code: "https://github.com/tarubee19/earlobe-ppg-physiology-pressure"
+abstract: >-
+  Three pre-registered analyses of public physiological datasets motivated by wearable earlobe-cuff blood-pressure
+  monitoring: (1) earlobe vs finger PPG responses to cold-pressor vasoconstriction (Auricle); (2) person- vs
+  session-level variability of the PPG response to contact pressure (WF-PPG); (3) within-person association of
+  ECG-to-earlobe-PPG pulse arrival time with continuous blood pressure (Auricle).
+keywords:
+  - photoplethysmography
+  - earlobe PPG
+  - blood pressure
+  - pulse arrival time
+  - contact pressure
+  - signal quality
+  - mixed-effects models
+references:
+  - type: data
+    title: "Auricle: A Multimodal Wearable Sensing Dataset for Cardiovascular and Hemodynamic Assessment (version 1.0.1)"
+    authors:
+      - family-names: Christofferson
+        given-names: Kenneth
+      - family-names: Bhalla
+        given-names: Sejal
+      - family-names: Kleinknecht
+        given-names: Thomas
+      - family-names: Varickanickal
+        given-names: Joann
+      - family-names: Kim
+        given-names: Ben
+      - family-names: De Luca
+        given-names: Enza
+      - family-names: Simard
+        given-names: Anne
+      - family-names: Ross
+        given-names: Heather
+      - family-names: Cafazzo
+        given-names: Joseph
+      - family-names: Mariakakis
+        given-names: Alex
+    year: 2026
+    doi: 10.13026/pmet-th75
+    url: "https://physionet.org/content/auricle/1.0.1/"
+    publisher:
+      name: PhysioNet
+    license: ODC-By-1.0
+  - type: article
+    title: "WF-PPG: A Wrist-finger Dual-Channel Dataset for Studying the Impact of Contact Pressure on PPG Morphology"
+    authors:
+      - family-names: Ho
+        given-names: M. Y.
+      - family-names: Pham
+        given-names: H. M.
+      - family-names: Saeed
+        given-names: A.
+      - family-names: Ma
+        given-names: D.
+    year: 2025
+    journal: Scientific Data
+    volume: 12
+    doi: 10.1038/s41597-025-04453-7
