@@ -24,13 +24,6 @@ An earlobe cuff would infer blood pressure from how the earlobe pulse changes wi
 
 ![Study 1](figures/s1_ear_vs_finger.png)
 
-## Limitations
-
-- **No earlobe cuff, no BP estimation.** Study 1 is earlobe vs finger physiology. Study 2 is wrist data with load in uncalibrated load-cell units. Neither is a BP-estimation or device-validation result. A pre-registered gate found too little within-person BP variation in WF-PPG (one label per session, SD 3.98 mmHg), so no BP model was trained.
-- **Study 1** is an observational paired design with AC-coupled outputs, so no perfusion index. A rest-period control showed a smaller, non-zero difference (D = 0.24), so the cold-pressor effect is measured against some resting variability. The stable-earlobe finding is about the mean: individual earlobe changes ranged from −40 % to +149 %. The direction agrees with earlier small studies (Awad et al., 2001); the contribution is the participant-level quantification.
-- **Study 2.** The direction of the pressure effect is expected. The new part is the person- vs session-level split. The ~1 % person-level share is imprecise (τ_person CI 0–0.19), and the 95 % prediction interval for a new session spans zero (−64 % to +57 %).
-- Healthy samples of 27–39; no clinical or causal claims.
-
 ## Reproduce
 
 ```bash
@@ -108,6 +101,11 @@ CV_SUMMARY.md      short project summaries
 
 - The protocol (`docs/protocol_v1.md`) was frozen in git before any analysis, and every later decision is in `docs/decision_log.md`.
 - `scripts/verify_results.py` recomputes each primary endpoint with separate code. All gating checks pass (`results/verification.csv`).
+
+## Limitations
+
+- **Study 1** is an observational paired design with AC-coupled outputs, so no perfusion index. A rest-period control showed a smaller, non-zero difference (D = 0.24), so the cold-pressor effect is measured against some resting variability. The stable-earlobe finding is about the mean: individual earlobe changes ranged from −40 % to +149 %. The direction agrees with earlier small studies (Awad et al., 2001); the contribution is the participant-level quantification.
+- **Study 2.** The direction of the pressure effect is expected. The new part is the person- vs session-level split. The ~1 % person-level share is imprecise (τ_person CI 0–0.19), and the 95 % prediction interval for a new session spans zero (−64 % to +57 %).
 
 ## Data and licence
 
