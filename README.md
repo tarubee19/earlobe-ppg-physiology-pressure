@@ -1,112 +1,114 @@
-# Earlobe PPG Physiology and Contact-Pressure Response
+# Earlobe PPG for Blood-Pressure Sensing: Physiology, Pressure Response and Pulse Timing
 
-**Two pre-registered analyses of public datasets, motivated by wearable earlobe-cuff blood-pressure sensing.**
+**Three pre-registered analyses of public physiological datasets, motivated by continuous blood-pressure monitoring with a wearable earlobe cuff**
 
-## Research questions
+An earlobe-cuff BP monitor relies on three things:
 
-An earlobe cuff would infer blood pressure from how the earlobe pulse changes with applied pressure. That needs two things to hold:
+- the earlobe pulse must be a usable signal that is not dominated by vasomotor tone;
+- its PPG response to applied pressure must be predictable;
+- something measurable at the earlobe must follow blood-pressure changes.
 
-1. **Site physiology.** Is the earlobe pulse less affected by sympathetic vasoconstriction than the finger pulse, which dominates most PPG work? *(Study 1)*
-2. **Pressure-response reproducibility.** How consistently does contact pressure change the PPG pulse, across people and across recording sessions? *(Study 2)*
+I tested each of these on public data, using pre-registered protocols, participant-level statistics and independent verification of every headline number. The experiments motivate earlobe-cuff work; they do not build or validate a BP device.
 
-## Datasets (public, open licences)
+![Research overview: three experiments and the earlobe-cuff direction they inform](docs/figures/research_overview.png)
 
-| | Dataset | Data analysed |
-|---|---|---|
-| Study 1 | [Auricle v1.0.1](https://physionet.org/content/auricle/1.0.1/) (PhysioNet) | 39 participants, 67 cold-pressor episodes. Earlobe and finger PPG recorded simultaneously at 1 kHz, with continuous BP. |
-| Study 2 | [WF-PPG](https://doi.org/10.1038/s41597-025-04453-7) (Ho et al., 2025) | 27 participants, 139 sessions, 40,891 wrist beats with clamp load, plus a finger control channel. |
+## Results at a glance
 
-## Headline findings
+| | Experiment | Data | Key verified result | Role |
+|---|---|---|---|---|
+| 1 | [Earlobe vs finger PPG during cold-pressor vasoconstriction](experiments/01_earlobe_vs_finger_cold_pressor/README.md) | Auricle · 39 participants | Finger amplitude **−55 %**, earlobe **+3 %** (CI −7 to +15 %). Ear − finger D = **0.83** (0.70–0.97), p = 3.6 × 10⁻¹², positive in **39/39** participants. | Strongest physiological result |
+| 2 | [PPG response to contact pressure](experiments/02_contact_pressure_ppg_response/README.md) | WF-PPG · 27 participants, 139 sessions | Amplitude **−25 % per 100 load units** (−30 to −19 %). **~80 %** of the variability in that response is between sessions, **~1 %** between people. | Pressure-mechanism result |
+| 3 | [Earlobe pulse arrival time and blood pressure](experiments/03_earlobe_pat_bp_tracking/README.md) | Auricle · 40 participants, ECG + CNAP | A 10 ms shorter earlobe PAT goes with **3.2 mmHg higher SBP** (2.3–4.1), Holm p = 3 × 10⁻¹¹; **2.2** (0.9–3.7) after heart-rate and phase adjustment. | Most BP-relevant result |
 
-1. **The earlobe pulse stays stable while the finger's collapses.** In the cold pressor test, finger pulse amplitude fell **55 %** (38 of 39 participants). Earlobe amplitude was preserved (**+3 %**, 95 % CI −7 to +15 %). The paired ear–finger difference was **D = 0.83** (95 % CI 0.70–0.97, p = 3.6 × 10⁻¹²), positive in **39/39** participants.
-2. **Contact pressure reduces PPG amplitude, and the response varies mainly by session.** A three-level REML meta-analysis gave **−25 % per 100 load units** (95 % CI −30 to −19 %), with the unpressed finger control unchanged. About **80 %** of the variability in the response was between sessions, versus **~1 %** between participants.
-3. **Design implication.** A cuff-based PPG method should expect to calibrate per session rather than per person.
+In Experiment 1, D is the ear-minus-finger difference of log amplitude ratios, not a standardised effect size.
 
-![Study 1](figures/s1_ear_vs_finger.png)
+## Lead result: earlobe pulse timing tracks blood pressure within each person
+
+![Within-person earlobe and finger PAT vs SBP](experiments/03_earlobe_pat_bp_tracking/figures/fig1_within_person_pat_sbp.png)
+
+*Each point is one 30-s window (2,516 earlobe windows from 40 participants). PAT and SBP are both centred on each participant's own mean, so the plot shows within-person variation only. The line is the mixed-model within-person slope. All inference is at the participant level.*
+
+Across rest, cold-pressor, breath-hold, Valsalva and post-exercise recordings, shorter earlobe pulse arrival time (PAT) went with higher systolic BP in 33 of 40 participants. The slope held:
+
+- when any single participant was left out (−2.9 to −3.5 mmHg per 10 ms);
+- within resting windows alone;
+- across all pre-registered sensitivity analyses.
+
+**What it does not show.**
+
+- **No cross-person calibration.** The between-person slope was null, so absolute PAT does not map to absolute BP without a per-person reference.
+- **No held-out improvement.** For held-out participants, earlobe PAT did not significantly improve ΔSBP prediction beyond heart rate and activity phase (RMSE 15.6 vs 16.5 mmHg).
+- **Not pure transit time.** PAT includes the pre-ejection period, as the schematic below shows.
+
+![Schematic of what PAT measures: pre-ejection period plus pulse transit time](docs/figures/pat_schematic.png)
+
+## How the experiments connect to earlobe-cuff BP monitoring
+
+1. **The earlobe is a different vascular bed from the finger** (Exp. 1). Its pulse amplitude barely changed during a sympathetic challenge that halved finger amplitude. An earlobe sensor should be less confounded by vasomotor tone.
+2. **Applied pressure systematically reshapes the PPG pulse, but by an amount that varies mainly from session to session** (Exp. 2, wrist data). A pressure-based method will need per-session calibration of the pressure–PPG relationship.
+3. **An earlobe pulse feature carries within-person BP-trend information** (Exp. 3). Its calibration and generalisation requirements remain open.
+4. **No experiment combines earlobe PPG, controlled cuff pressure and a BP reference.** That combination is what an earlobe-cuff study measures. These results suggest what such a study must control for: vasomotor state, session-level contact variability and per-person calibration.
+
+## Methods and skills
+
+| Skill | Where it is demonstrated |
+|---|---|
+| Physiological signal processing (1 kHz ECG and PPG, WFDB) | R-peak detection, zero-phase filtering, polarity checks, foot-to-foot and upslope beat segmentation (Exp. 1, 3) |
+| Beat-level feature extraction | Amplitude, rise time, width and area (Exp. 1, 2); perfusion index (Exp. 2); pulse arrival time at two sites (Exp. 3) |
+| Signal-quality assessment | Template-correlation gating; amplitude, RR and ECG consistency checks; split-half timing precision; quality-aware vs conventional estimators (Exp. 1, 3) |
+| Pressure-dependent waveform analysis | Per-session load slopes with moving-block bootstrap; three-level REML meta-analysis implemented from scratch (Exp. 2) |
+| Within-person and mixed-effects statistics | Within/between decomposition, random-slope mixed models, participant bootstrap, Holm correction (Exp. 1, 3) |
+| Generalisation testing without leakage | Leave-one-participant-out evaluation against HR-only, phase-only and zero-change baselines (Exp. 3) |
+| Hypothesis-driven, reproducible research | Protocols frozen in git before analysis, dated decision logs, feasibility gates that can stop BP modelling (one did, in Exp. 2), independent recomputation scripts, unit tests on synthetic signals |
+
+Not demonstrated here: hardware design, human-subject data collection, and machine-learning BP estimators beyond linear held-out models.
+
+## Limitations
+
+| Experiment | What it does **not** establish |
+|---|---|
+| 1 | Any BP monitoring or estimation: it is a physiological comparison. A rest-period control showed a smaller ear–finger difference (D = 0.24), and individual earlobe responses varied (−40 % to +149 %). |
+| 2 | An earlobe-cuff mechanism or BP prediction. The data are wrist PPG with an uncalibrated load cell. The BP labels failed the pre-registered feasibility gate, so no BP model was trained. The prediction interval for a new session spans zero. |
+| 3 | Clinical BP accuracy, held-out generalisation of earlobe PAT, or cross-person calibration. PAT includes the pre-ejection period and an uncorrected sensor delay; participants were healthy and in a laboratory. |
+
+Negative and null results are reported in full in each experiment's README: the Exp. 2 BP gate, and hypotheses H3 and H5 of Exp. 3.
+
+## Repository structure
+
+```
+README.md                                   portfolio overview (this page)
+experiments/
+  01_earlobe_vs_finger_cold_pressor/        README · results/ · figures/ · colab/ (raw extraction)
+  02_contact_pressure_ppg_response/         README · data_derived/ · results/ · figures/
+  03_earlobe_pat_bp_tracking/               README · report/ (PDF) · protocol/ · src/ · scripts/ · tests/
+                                            data_derived/ · results/ · figures/ · colab/
+src/earlobe_ppg/                            code shared by Experiments 1 and 2
+scripts/                                    verify_results.py · make_figures.py · make_overview_figures.py
+tests/                                      unit tests for Experiments 1 and 2
+docs/
+  protocols/                                frozen protocol, decision log and dataset audit (Exp. 1, 2)
+  figures/                                  overview diagram and PAT schematic
+  references/literature_matrix.csv          verified background sources
+  verification_exp01_exp02.csv              independent recomputation output (Exp. 1, 2)
+```
 
 ## Reproduce
 
 ```bash
 pip install -r requirements.txt
-make test verify          # 5 unit tests + independent recomputation of the primary results
-make study1               # ~2 min, from the derived window table
-make study2               # ~6 min, from the included derived WF-PPG beat table
+make test        # 15 unit tests across the three experiments
+make verify      # independent recomputation of the headline numbers
+make exp1        # ~2 min    (each experiment reruns from derived tables in this repo)
+make exp2        # ~6 min
+make exp3        # ~2.5 min
 make figures
 ```
 
-Raw Auricle extraction (~16 GB) is in `colab/` and is not needed to reproduce the numbers above. No raw waveforms are in this repository.
+Raw waveforms are not redistributed. Experiments 1 and 3 can be re-extracted from PhysioNet with the scripts in their `colab/` folders. For Experiment 2 the derived beat table is included and reproduces every reported number; its raw-signal extraction step is not part of this repository.
 
----
+## Data, licences and citation
 
-# Technical details
-
-## Study 1: methods
-
-- **Windows** come from the annotations alone. The baseline is the 60 s ending 10 s before cold-pressor onset, restricted to rest or unlabelled samples. The stimulus window is 30–90 s after onset.
-- **Beats:** foot-to-foot segmentation. Beats were kept if their correlation with the window template was ≥ 0.85, and a window needed ≥ 10 valid beats.
-- **Endpoint:** D = Δln A(ear) − Δln A(finger), averaged per session, then per participant.
-- **Statistics:** Wilcoxon signed-rank, Hodges–Lehmann, participant bootstrap CI, Holm correction for secondary families.
-
-| Result | Value |
-|---|---|
-| Finger Δln A | −0.800 (−0.938 to −0.659) → −55 % |
-| Earlobe Δln A | +0.030 (−0.070 to +0.138), p = 0.62 → +3 % |
-| D | 0.829 (0.701–0.967), Hodges–Lehmann 0.807 |
-| Exercise (secondary, Holm) | D = 0.28, p_holm = 0.0001 |
-| Sensitivity (90 s window, no template filter, p95–p5 amplitude, first session, rest-preceded) | D = 0.81–0.97, positive in every participant |
-| Sensitivity (longer 60–180 s window) | D = 0.52, positive in 37/39 |
-| Rest-period control | D = 0.24 (0.02–0.58); cold pressor minus rest 0.52 (0.21–0.76) |
-
-Code: `src/earlobe_ppg/auricle_extract.py`, `study1_analysis.py`. Outputs: `results/study1_auricle/`.
-
-## Study 2: methods
-
-1. For each session, regress beat-level ln amplitude on load and time. Standard errors come from a moving-block bootstrap (blocks of 20 beats, 1,000 replicates).
-2. Pool the 139 session slopes with a **three-level random-effects meta-analysis** (sessions nested in persons), fitted by closed-form REML (`hetero.py`), implemented from scratch and unit-tested for parameter recovery.
-3. Report the pooled effect, τ_person, τ_session, I² shares, 95 % prediction intervals and participant BLUPs.
-
-![Study 2 forest](figures/s2_forest_log_amp.png)
-![Study 2 variance](figures/s2_variance_decomposition.png)
-
-| Result | Value |
-|---|---|
-| Pooled slope μ | −0.286 ± 0.038 per 100 load units |
-| τ_person / τ_session | 0.036 (0–0.186) / 0.336 (0.246–0.413) |
-| I² person / session | 0.9 % / 79.9 % |
-| Participants with negative mean | 25/27 raw, 27/27 shrunken (BLUP); 101/139 sessions negative |
-| Finger control | μ = −0.012, p = 0.34 |
-| Secondary features (Holm) | ln PI −0.29; rise −13.9 ms; width −18.0 ms; area −0.015; all p_holm < 0.005 |
-| Sensitivity (block length, time model, class filter, load IQR, two-level) | μ = −0.195 to −0.315 |
-
-Code: `src/earlobe_ppg/study2_wf_pressure.py`, `hetero.py`. Outputs: `results/study2_wf_pressure/`.
-
-## Repository layout
-
-```
-src/earlobe_ppg/   auricle_extract.py       raw WFDB -> window features (Colab)
-                   study1_analysis.py       Study 1 statistics
-                   study2_wf_pressure.py    Study 2 session slopes + meta-analysis
-                   hetero.py, stats.py      3-level REML; Wilcoxon / HL / bootstrap / Holm
-tests/             REML recovery and null tests; Study 1 window construction
-scripts/           verify_results.py (independent recomputation), make_figures.py
-colab/             raw Auricle download and extraction
-inputs/wf_ppg/     derived WF-PPG beat table (feature level)
-results/           per-study outputs, verification.csv
-figures/           figures used above
-docs/              frozen protocol, decision log, dataset audit, literature matrix (see docs/README.md)
-CV_SUMMARY.md      short project summaries
-```
-
-## Integrity
-
-- The protocol (`docs/protocol_v1.md`) was frozen in git before any analysis, and every later decision is in `docs/decision_log.md`.
-- `scripts/verify_results.py` recomputes each primary endpoint with separate code. All gating checks pass (`results/verification.csv`).
-
-## Limitations
-
-- **Study 1** is an observational paired design with AC-coupled outputs, so no perfusion index. A rest-period control showed a smaller, non-zero difference (D = 0.24), so the cold-pressor effect is measured against some resting variability. The stable-earlobe finding is about the mean: individual earlobe changes ranged from −40 % to +149 %. The direction agrees with earlier small studies (Awad et al., 2001); the contribution is the participant-level quantification.
-- **Study 2.** The direction of the pressure effect is expected. The new part is the person- vs session-level split. The ~1 % person-level share is imprecise (τ_person CI 0–0.19), and the 95 % prediction interval for a new session spans zero (−64 % to +57 %).
-
-## Data and licence
-
-Auricle and WF-PPG are both ODC-By. Only derived feature tables are included. Code is MIT (see `LICENSE`); please cite via `CITATION.cff`.
+- **Auricle v1.0.1** (PhysioNet, ODC-By 1.0): Experiments 1 and 3.
+- **WF-PPG** (Ho et al., *Scientific Data* 12, 2025; ODC-By): Experiment 2.
+- Only derived feature tables are included. The code is MIT-licensed.
+- Please cite this repository via [`CITATION.cff`](CITATION.cff), and cite the datasets.

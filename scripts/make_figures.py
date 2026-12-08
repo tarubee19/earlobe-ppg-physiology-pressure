@@ -10,8 +10,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
-R, F = ROOT / "results", ROOT / "figures"
-F.mkdir(exist_ok=True)
+R1, R2 = ROOT / "experiments/01_earlobe_vs_finger_cold_pressor/results", ROOT / "experiments/02_contact_pressure_ppg_response/results"
+F1, F2 = ROOT / "experiments/01_earlobe_vs_finger_cold_pressor/figures", ROOT / "experiments/02_contact_pressure_ppg_response/figures"
+F1.mkdir(exist_ok=True); F2.mkdir(exist_ok=True)
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 C = {"ear": "#257de0", "finger": "#f47230", "person": "#257de0", "session": "#00b894", "noise": "#c8c8c8", "load": "#257de0"}
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,
@@ -19,8 +20,8 @@ plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.righ
 
 
 def study2():
-    S = pd.read_csv(R / "study2_wf_pressure/session_slopes.csv", dtype={"subject": str})
-    H = pd.read_csv(R / "study2_wf_pressure/heterogeneity_main.csv").set_index("feature")
+    S = pd.read_csv(R2 / "session_slopes.csv", dtype={"subject": str})
+    H = pd.read_csv(R2 / "heterogeneity_main.csv").set_index("feature")
     # forest plot, primary feature
     d = S[S.feature == "log_amp"].copy()
     order = d.groupby("subject").slope.mean().sort_values().index
@@ -40,7 +41,7 @@ def study2():
     ax.set_title("Study 2 — WF-PPG: session-level pressure slopes", loc="left", fontsize=10)
     ax.legend(fontsize=8, frameon=False, loc="lower right")
     fig.tight_layout()
-    fig.savefig(F / "s2_forest_log_amp.png", dpi=160)
+    fig.savefig(F2 / "fig_forest_pressure_slope.png", dpi=160)
     plt.close(fig)
     # variance decomposition
     feats = ["log_amp", "log_pi", "rise_ms", "width50_ms", "area_norm", "finger_log_amp"]
@@ -63,12 +64,12 @@ def study2():
               fontsize=8, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.22))
     ax.set_title("Study 2 — where does pressure-response variability come from?", loc="left", fontsize=10)
     fig.tight_layout()
-    fig.savefig(F / "s2_variance_decomposition.png", dpi=160)
+    fig.savefig(F2 / "fig_variance_decomposition.png", dpi=160)
     plt.close(fig)
 
 
 def study1():
-    T = pd.read_csv(R / "study1_auricle/analysis_table.csv.gz", low_memory=False)
+    T = pd.read_csv(R1 / "analysis_table.csv.gz", low_memory=False)
     d = T[(T.cohort == "NCC") & (T.activity_name == "cold_pressor") & (T.window == "cpt_30_90")].dropna(subset=["D"])
     p = d.groupby(["participant", "session"])[["dlog_ear", "dlog_finger"]].mean().groupby("participant").mean()
     fig, axs = plt.subplots(1, 2, figsize=(9, 3.8))
@@ -102,11 +103,11 @@ def study1():
     ax.set_title("Ear − finger difference by maneuver", loc="left", fontsize=10)
     fig.suptitle("Study 1 — Auricle: earlobe vs finger PPG amplitude responses", x=0.01, ha="left", fontsize=10.5)
     fig.tight_layout()
-    fig.savefig(F / "s1_ear_vs_finger.png", dpi=160)
+    fig.savefig(F1 / "fig_ear_vs_finger_cold_pressor.png", dpi=160)
     plt.close(fig)
 
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or ["study1", "study2"]):
         globals()[name]()
-    print(sorted(p.name for p in F.glob("*.png")))
+    print(sorted(p.name for p in [*F1.glob("*.png"), *F2.glob("*.png")]))

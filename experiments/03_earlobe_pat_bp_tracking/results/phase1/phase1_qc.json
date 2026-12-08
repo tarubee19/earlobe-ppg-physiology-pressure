@@ -1,0 +1,23 @@
+{
+ "hr_ecg_vs_cnap_median_abs_bpm_median": 3.681522403587152,
+ "hr_ecg_vs_cnap_records_within_3bpm": 20,
+ "records_logged": 73,
+ "records_ok": 71,
+ "timing_precision_ear": {
+  "n_win": 2516,
+  "precision_sd_ms": 1.911216278567861,
+  "reliability": 0.9986919255281185
+ },
+ "valid_beat_fraction_by_participant_median_ear": 0.9108049311094997,
+ "windows_with_enough_valid_beats_ear": 2516,
+ "participants_ear": 40,
+ "timing_precision_fin": {
+  "n_win": 2600,
+  "precision_sd_ms": 1.292541973289665,
+  "reliability": 0.9984018278932
+ },
+ "valid_beat_fraction_by_participant_median_fin": 0.9182242990654206,
+ "windows_with_enough_valid_beats_fin": 2600,
+ "participants_fin": 40,
+ "bp_alignment": "single synchronous acquisition; CNAP lag explored at +/-5 s in phase4/sensitivity"
+}

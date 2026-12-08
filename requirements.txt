@@ -3,5 +3,6 @@ numpy==2.5.3
 scipy==1.18.1
 pandas==3.0.5
 matplotlib==3.11.2
+statsmodels==0.15.0   # Experiment 3 mixed models
 wfdb==6.1.0
 pytest==9.1.1

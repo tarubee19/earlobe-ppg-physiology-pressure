@@ -1,0 +1,29 @@
+{
+ "records_total": 107,
+ "records_by_cohort": {
+  "NCC": 79,
+  "HFC": 28
+ },
+ "records_with_ecg_earPPG_fingerPPG_CNAP": 107,
+ "ncc_records_usable_channels": 73,
+ "ncc_participants": 40,
+ "sampling_rate_hz": [
+  1000
+ ],
+ "ear_pat_records_plausible_150_400_iqr_lt60": 68,
+ "ear_pat_records_probed": 73,
+ "bp_windows_30s": 3220,
+ "bp_participants": 40,
+ "within_participant_sbp_sd_median": 12.466190465161699,
+ "within_participant_sbp_sd_min": 7.108149870675607,
+ "within_participant_dbp_sd_median": 7.365014722354832,
+ "participants_sbp_sd_ge_8": 37,
+ "cpt_episodes": 65,
+ "cpt_episodes_with_base_cpt_rec_sbp": 43,
+ "cpt_participants_complete": 29,
+ "cpt_mean_dSBP_stim_vs_base": 4.3899027500768435,
+ "cpt_mean_dDBP_stim_vs_base": 4.140014649910394,
+ "cpt_mean_dSBP_recovery_vs_stim": -2.3892357224635865,
+ "cpt_participants_dSBP_gt_5": 15,
+ "cpt_participants_n": 39
+}

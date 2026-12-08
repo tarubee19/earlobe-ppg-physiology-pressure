@@ -1,0 +1,17 @@
+# Decision log
+
+| # | Date | Decision | Reason |
+|---|---|---|---|
+| D1 | 2026-12-08 | Phase 0 part a computed from the existing Auricle window tables (`inputs/phase0_tables/`, produced in an earlier project) | no need to re-read 16 GB for BP variation |
+| D2 | 2026-12-08 | PAT defined at the maximum PPG upslope, not the intersecting-tangent foot | more robust to baseline wander in 1 kHz Nonin output; foot-based PAT is a possible sensitivity analysis |
+| D3 | 2026-12-08 | Protocol v1.0 frozen before the raw timing extraction was run | avoids choosing thresholds after seeing associations |
+| D4 | 2026-12-08 | Window "calibrated CNAP coverage ≥ 80 %" is implemented as the fraction of CNAP updates in the window that carry the calibrated flag (the per-sample flag is not stored in the beat tables) | clarification made before any timing–BP result existed |
+| D5 | 2026-12-08 | Primary window PAT estimator for Phase 2 is **B** (quality-filtered median); A, C and D are the Phase 3 comparison | the protocol requires ≥ 20 valid beats per window, so B is the natural primary |
+| D6 | 2026-12-08 | Analysis code tested on synthetic beat tables with a known within-person slope (recovered −2.97 vs truth −3.0), a null case and simulated sync jitter, before any real timing data were read | guards the pipeline, not the hypotheses |
+| D7 | 2026-12-08 | The extractor additionally stores the intersecting-tangent foot arrival (`foot_*`) and CNAP heart rate (`hr_cnap`); foot-based PAT is a sensitivity analysis only, the primary definition (max upslope) is unchanged | requested Phase 1 outputs (pulse feet, beat-detection check) so no second Colab run is needed; added before any real data were read |
+| D8 | 2026-12-08 | Beat-detection check = ECG-derived HR vs CNAP heart rate per record; timing precision = odd/even valid-beat split-half of the window estimate | no beat annotations exist in Auricle |
+| D9 | 2026-12-08 | Phase 3 adds **matched-coverage** abstention: windows ranked by valid-beat fraction vs random window removal at the same coverage (100/75/50 %) | prevents a gain from simply retaining less data from being reported as improvement |
+| D10 | 2026-12-08 | Colab download restricted to the 73 required records (SHA-256 verified); resume retries failed records | runtime economy |
+| D11 | 2026-12-08 | **Extraction QC finding (before any BP association was computed):** the per-record skew-of-derivative polarity heuristic inverted the ear PPG in 12/71 records and the finger PPG in 3/71, giving implausible PAT (ear median 414–535 ms, IQR up to 504 ms). Both BIOPAC PPG channels have a fixed device polarity, so polarity is now fixed (+1, the majority) for every record; the heuristic is kept in the log for audit. Re-extracted in one Colab run (`run_17`). Acceptance check (outcome-blind): previously inverted records must give median PAT 150–400 ms. | an inverted channel times the down-stroke, not the pulse arrival |
+| D12 | 2026-12-08 | NCC_1_1 and NCC_38_2 have no Activity_Annotations channel, so no phase can be assigned; excluded (71 records analysed) | no activity labels |
+| D13 | 2026-12-08 | Results recorded against the frozen rules: H1, H2 (ear and finger; ΔPAT null), H4 supported; H3 not supported; H5 not supported for ear PAT (supported for the finger comparator). The ΔPAT matched-coverage gain is reported as exploratory only. No thresholds, models or exclusions were changed after the results were seen. | audit trail |

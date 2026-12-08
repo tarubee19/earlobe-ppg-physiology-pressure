@@ -1,0 +1,29 @@
+{
+ "ear_participants_ge30_windows": 36,
+ "ear_windows": 2516,
+ "ear_median_window_MAD_B_ms": 4.0,
+ "fin_participants_ge30_windows": 38,
+ "fin_windows": 2600,
+ "fin_median_window_MAD_B_ms": 4.0,
+ "G4_ear_pass": true,
+ "G5_fin_pass": true,
+ "G6_pass": true,
+ "go": true,
+ "G1_pass": true,
+ "G2_pass": true,
+ "G3_pass": true,
+ "records_extracted": 71,
+ "beats": 185375,
+ "bp_eligible_windows": 2784,
+ "participants_with_windows": 40,
+ "beat_valid_fraction": {
+  "ear": 0.8258610923803101,
+  "fin": 0.8680782198246797,
+  "diff": 0.7694726904922454
+ },
+ "median_PAT_ms": {
+  "ear": 273.0,
+  "fin": 274.0,
+  "diff": -2.0
+ }
+}

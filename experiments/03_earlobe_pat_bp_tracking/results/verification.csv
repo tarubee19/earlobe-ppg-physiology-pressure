@@ -1,0 +1,9 @@
+check,recomputed,reported,n,ok
+ear-sbp FE slope,-3.1135,-3.1135,2516,True
+ear-dbp FE slope,-1.0939,-1.0939,2516,True
+fin-sbp FE slope,-4.8904,-4.8904,2600,True
+fin-dbp FE slope,-1.8581,-1.8581,2600,True
+diff-sbp FE slope,0.5331,0.5331,2433,True
+diff-dbp FE slope,0.3408,0.3408,2433,True
+Holm adjustment,,,6,True
+all 40 participants in every primary model,40,40,,True
