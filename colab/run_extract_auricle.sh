@@ -4,4 +4,4 @@
 OUT=${1:-/content/out/study1}; mkdir -p $OUT
 pip -q install wfdb >/dev/null 2>&1 || true
 [ -f /content/auricle/RECORDS ] || bash /content/repo/colab/download_auricle.sh
-cd /content/repo && PYTHONPATH=src python -u -m pfp.auricle_extract --root /content/auricle --out $OUT
+cd /content/repo && PYTHONPATH=src python -u -m earlobe_ppg.auricle_extract --root /content/auricle --out $OUT

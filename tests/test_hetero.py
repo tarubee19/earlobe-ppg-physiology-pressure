@@ -1,6 +1,6 @@
 """REML recovery on simulated slopes with known tau (protocol Phase 5)."""
 import numpy as np
-from pfp.hetero import fit
+from earlobe_ppg.hetero import fit
 
 def sim(tp, ts, n_p=40, n_s=5, se=0.05, seed=0):
     r = np.random.default_rng(seed)

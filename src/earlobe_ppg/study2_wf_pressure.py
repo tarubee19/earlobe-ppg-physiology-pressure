@@ -1,7 +1,7 @@
 """Study 3 (protocol v1.0): heterogeneity of within-session pressure slopes in WF-PPG, plus the exploratory BP gate.
 
 Input: the beat table and session audit derived in pressure_response_reliability_ppg (validity rules reused verbatim).
-    python -m pfp.study2_wf_pressure --prr ../pressure_response_reliability_ppg --out results/study2_wf_pressure
+    python -m earlobe_ppg.study2_wf_pressure --prr ../pressure_response_reliability_ppg --out results/study2_wf_pressure
 """
 from __future__ import annotations
 

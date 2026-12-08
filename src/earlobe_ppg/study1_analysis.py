@@ -1,6 +1,6 @@
 """Study 1 analysis (protocol v1.0): earlobe vs finger PPG amplitude responses, Auricle.
 
-    python -m pfp.study1_analysis --windows results/study1_auricle/study1_windows.csv.gz --out results/study1_auricle
+    python -m earlobe_ppg.study1_analysis --windows results/study1_auricle/study1_windows.csv.gz --out results/study1_auricle
 """
 from __future__ import annotations
 

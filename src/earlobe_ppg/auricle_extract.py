@@ -4,7 +4,7 @@ Per record and episode, it builds baseline/stimulus windows from Activity_Annota
 (ear, finger) it computes beat-median morphology with three template-correlation thresholds, plus CNAP window BP.
 Sham windows come from long rest segments. Checkpointed per record (one CSV each).
 
-    python -m pfp.auricle_extract --root /content/auricle --out <drive>/portfolio/study1
+    python -m earlobe_ppg.auricle_extract --root /content/auricle --out <drive>/portfolio/study1
 """
 from __future__ import annotations
 

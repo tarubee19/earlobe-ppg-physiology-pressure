@@ -1,5 +1,5 @@
 import numpy as np
-from pfp.auricle_extract import FS, baseline_window, stimulus_windows
+from earlobe_ppg.auricle_extract import FS, baseline_window, stimulus_windows
 
 
 def test_clean_baseline_is_60s_ending_10s_before_onset():
